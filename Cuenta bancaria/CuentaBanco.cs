@@ -9,22 +9,46 @@ public class CuentaBanco
 
     public EstadoCuenta Estado{ get; set; }
 
-    public CuentaBanco(string titular, string dni, decimal saldoInicial = 0)
+    public class CuentaBanco
+{
+    private string _titular;
+    public string Titular
     {
-        if (string.IsNullOrWhiteSpace(titular))
-            throw new ArgumentException("Toda cuenta debe tener un titular.");
-
-        if (string.IsNullOrWhiteSpace(dni))
-            throw new ArgumentException("Toda cuenta debe tener un DNI.");
-
-        if (saldoInicial < 0)
-            throw new ArgumentException("El saldo inicial no puede ser negativo.");
-
-        Titular = titular;
-        Dni = dni;
-        Saldo = saldoInicial;
-        Estado = EstadoCuenta.Operativa;
+        get => _titular;
+        set
+        {
+            if (string.IsNullOrWhiteSpace(value))
+                throw new ArgumentException("Toda cuenta debe tener un titular.");
+            _titular = value;
+        }
     }
+
+    private string _dni;
+    public string Dni
+    {
+        get => _dni;
+        set
+        {
+            if (string.IsNullOrWhiteSpace(value))
+                throw new ArgumentException("Toda cuenta debe tener un DNI.");
+            _dni = value;
+        }
+    }
+
+    private decimal _saldo = 0;
+    public decimal Saldo
+    {
+        get => _saldo;
+        set
+        {
+            if (value < 0)
+                throw new ArgumentException("El saldo inicial no puede ser negativo.");
+            _saldo = value;
+        }
+    }
+
+    public EstadoCuenta Estado { get; set; } = EstadoCuenta.Operativa;
+}
 
     public void Ingresar(decimal cantidad)
     {
