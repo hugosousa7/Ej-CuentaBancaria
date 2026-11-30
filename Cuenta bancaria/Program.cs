@@ -12,7 +12,7 @@ Write("Introduce el saldo inicial: ");
 decimal saldoInicial = decimal.Parse(ReadLine() ?? "0");
 
 CuentaBanco miCuenta = new CuentaBanco(titular, dni, saldoInicial);
-WriteLine("\n¡Cuenta creada con éxito!");
+WriteLine("¡Cuenta creada con éxito!");
 
 int opcion = 0;
 
@@ -33,7 +33,7 @@ while (opcion != 6)
     switch (opcion)
     {
         case 1:
-            WriteLine(miCuenta); // Llama a ToString()
+            WriteLine(miCuenta);
             break;
         case 2:
             Write("¿Qué cantidad quieres ingresar?: ");
