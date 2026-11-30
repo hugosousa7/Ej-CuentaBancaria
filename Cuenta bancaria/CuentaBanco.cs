@@ -57,7 +57,7 @@ public class CuentaBanco
         }
         if (cantidad > Saldo)
         {
-            Console.WriteLine($"Error: Saldo insuficiente ({Saldo}) para retirar {cantidad}.");
+            Console.WriteLine($"Error: Saldo insuficiente para retirar {cantidad}.");
             return;
         }
         Saldo -= cantidad;
