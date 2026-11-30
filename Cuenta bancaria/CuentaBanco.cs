@@ -40,7 +40,7 @@ public class CuentaBanco
             return;
         }
         Saldo += cantidad;
-        Console.WriteLine($"Saldo actualizado; Nuevo saldo{Saldo:C}");
+        Console.WriteLine($"Saldo actualizado; Nuevo saldo{Saldo}");
     }
     
     public void Retirar(decimal cantidad)
@@ -57,16 +57,16 @@ public class CuentaBanco
         }
         if (cantidad > Saldo)
         {
-            Console.WriteLine($"Error: Saldo insuficiente ({Saldo:C}) para retirar {cantidad:C}.");
+            Console.WriteLine($"Error: Saldo insuficiente ({Saldo}) para retirar {cantidad}.");
             return;
         }
         Saldo -= cantidad;
-        Console.WriteLine($"Retirada de {cantidad:C} realizada. Nuevo saldo: {Saldo:C}");
+        Console.WriteLine($"Retirada de {cantidad} realizada. Nuevo saldo: {Saldo}");
     }
     
     public override string ToString()
     {
-        return $"[Cuenta] Titular: {Titular} | DNI: {Dni} | Saldo: {Saldo:C} | Estado: {Estado}";
+        return $"[Cuenta] Titular: {Titular} | DNI: {Dni} | Saldo: {Saldo} | Estado: {Estado}";
     }
     public override bool Equals(object? obj)
     {
